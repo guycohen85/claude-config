@@ -20,6 +20,7 @@ From the sitemap or mockup, list the assets the site needs and what already exis
 - Use AskUserQuestion when available: one question per asset type, up to 4 per call, the recommended option first and marked "(מומלץ)", each option one line with its cost and license note.
 - Otherwise send one Hebrew message with numbered options per type and the recommendation marked, so the user can answer "הכל לפי ההמלצה".
 - Ask once whether there is a budget for paid tools and who pays (the user or the client).
+- Magnific: check whether its MCP is connected (`claude mcp list`, or Magnific tools in the session). If not, and memory has no answer yet, ask the user whether they have a Magnific account (which plan, and whether it allows commercial use) and whether to use it in this project. Save the account answer in memory so later projects do not ask again; the per-project choice goes in `decisions.md`.
 - Tool check before recommending: the tools named in this skill age fast (AI image tools change every few months). Search the web for the current pricing and commercial-use terms of the tools you are about to recommend, and for newer or better tools released recently. Present a strong newcomer as an extra option, with one line on why and its source. If a named tool has shut down, got worse terms or is no longer a common recommendation, tell the user with the source and offer to update this skill (remove or replace it). Change the skill only after the user approves. A few searches per project, not every message.
 
 ## Options by asset type
@@ -38,6 +39,7 @@ From the sitemap or mockup, list the assets the site needs and what already exis
 ### Photos of the business (owner, team, work, vehicle, premises, products)
 - Real photos from the client only. Send the client a short Hebrew photo guide, ready for WhatsApp: what to shoot, landscape orientation, daylight, clean background, several angles, permission from anyone who appears.
 - Nano Banana (Gemini) may improve real photos: light, cropping, background cleanup. It must not invent or change what the work looks like.
+- Magnific (if approved): upscale low-resolution client photos and remove backgrounds from product photos. Same rule: improve, never invent.
 - Recommendation: this is the most important asset for trust on a local business site; request it from the client as early as possible.
 
 ### Atmosphere, hero and background photos
@@ -46,7 +48,8 @@ From the sitemap or mockup, list the assets the site needs and what already exis
 - Pixabay now holds many AI-generated images of uneven quality: check each image by eye, and do not use identifiable people in a context that looks like an endorsement.
 - Unsplash and Pexels do not accept AI-generated uploads, so they stay the source for authentic photos of places and objects.
 - Curated AI stock: Lummi (lummi.ai): hand-curated AI images, illustrations and 3D objects, free for commercial use with no attribution (redistribution limits apply). Looks less "seen everywhere" than classic stock.
-- AI generation: Nano Banana by default; GPT Image as an alternative; Higgsfield if the user already has it.
+- AI generation: Nano Banana by default; GPT Image as an alternative; Magnific or Higgsfield if the user already has it.
+- Magnific (if approved) also searches its own stock library (formerly Freepik); check that the user's plan covers commercial use without attribution.
 - Recommendation: stock first (Unsplash/Pexels for authentic scenes, Lummi when the classic stock look is too generic); AI generation when something specific is needed and not found.
 
 ### Icons
@@ -102,6 +105,7 @@ From the sitemap or mockup, list the assets the site needs and what already exis
 - Higgsfield: a hub of image and video models (including Nano Banana and GPT Image) with an MCP; worth it when the user already has an account or video is needed.
 - Claude Design: layouts and marketing graphics, not image generation and not final vector logo files. It lives in Claude (web and desktop app); if its tools are not available in this session (for example in Claude Code), give the user a ready brief to paste into a Claude chat.
 - Others: GPT Image (ChatGPT), Ideogram (text in images, logo directions), Midjourney (aesthetics, less suited to automation), Canva (when the client wants to edit banners and posts alone).
+- Magnific (formerly Freepik): image generation, upscaling (2x to 16x), background removal, stock search, video. Official remote MCP: https://mcp.magnific.com (OAuth sign-in, no API key; add with `claude mcp add --transport http magnific https://mcp.magnific.com`). Uses the account's credits; free-plan output and stock may need attribution or lack commercial rights, so check the plan's terms for client work.
 - Use a tool through MCP only if it is connected. Never install an MCP server or sign up for a service without asking, and ask before spending paid credits.
 
 ## Step 3: Execute and log
